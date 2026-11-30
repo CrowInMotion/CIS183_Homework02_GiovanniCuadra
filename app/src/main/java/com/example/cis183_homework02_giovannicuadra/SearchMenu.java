@@ -12,6 +12,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -49,10 +50,10 @@ public class SearchMenu extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
 
-        //Check if a user is logged in
-        if (!SessionData.isLoggedIn())
+        //Restrict access to administrators
+        if (!SessionData.isAdmin())
         {
-            returnToLogin();
+            denyAccess();
             return;
         }
 
@@ -107,6 +108,26 @@ public class SearchMenu extends AppCompatActivity
         finish();
     }
 
+    private void denyAccess()
+    {
+        //Return to login if no active session exists
+        if (!SessionData.isLoggedIn())
+        {
+            Intent intent_login = new Intent(SearchMenu.this, Login.class);
+
+            intent_login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent_login);
+        }
+        else
+        {
+            Toast.makeText(SearchMenu.this, "Administrator access required", Toast.LENGTH_SHORT).show();
+        }
+
+        finish();
+    }
+
     private void setAllClickListeners()
     {
         btn_j_back.setOnClickListener(new View.OnClickListener()
@@ -132,6 +153,13 @@ public class SearchMenu extends AppCompatActivity
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id)
             {
+                //Restrict access to student details
+                if (!SessionData.isAdmin())
+                {
+                    denyAccess();
+                    return;
+                }
+
                 Student s = filteredStudents.get(position);
 
                 Intent intent_studentDetails = new Intent(SearchMenu.this, StudentDetails.class);
@@ -211,6 +239,13 @@ public class SearchMenu extends AppCompatActivity
 
     private void filterStudents()
     {
+        //Prevent unauthorized access to student information
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+            return;
+        }
+
         tv_j_error.setVisibility(View.INVISIBLE);
 
         //Retrieve the search criteria
@@ -301,10 +336,10 @@ public class SearchMenu extends AppCompatActivity
             return;
         }
 
-        //Check that the session is still active
-        if (!SessionData.isLoggedIn())
+        //Verify administrator permissions
+        if (!SessionData.isAdmin())
         {
-            returnToLogin();
+            denyAccess();
             return;
         }
 

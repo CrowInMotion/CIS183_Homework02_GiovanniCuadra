@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -79,8 +80,48 @@ public class StudentDetails extends AppCompatActivity
             return;
         }
 
+        //Verify permission to view the selected student
+        if (!canViewStudent())
+        {
+            Toast.makeText(StudentDetails.this, "Access denied", Toast.LENGTH_SHORT).show();
+
+            finish();
+            return;
+        }
+
         setUserPermissions();
         setAllClickListeners();
+
+        setUserPermissions();
+        setAllClickListeners();
+    }
+
+    private boolean canViewStudent()
+    {
+        //Ensure a student was selected
+        if (selectedStudent == null)
+        {
+            return false;
+        }
+
+        //Administrators can view any student
+        if (SessionData.isAdmin())
+        {
+            return true;
+        }
+
+        //Retrieve the logged-in student
+        Student loggedInStudent = SessionData.getLoggedInStudent();
+
+        //Ensure a student is logged in
+        if (loggedInStudent == null)
+        {
+            return false;
+        }
+
+        //Students can only view their own information
+        return loggedInStudent.getUsername().equalsIgnoreCase(
+                selectedStudent.getUsername());
     }
 
     private void setUserPermissions()
@@ -177,13 +218,21 @@ public class StudentDetails extends AppCompatActivity
             return;
         }
 
+        //Verify permission to view the selected student
+        if (!canViewStudent())
+        {
+            Toast.makeText(StudentDetails.this,
+                    "Access denied",
+                    Toast.LENGTH_SHORT).show();
+
+            finish();
+            return;
+        }
+
         //Refresh user permissions
         setUserPermissions();
 
         //Retrieve the latest student information
-        if (selectedStudent != null)
-        {
-            refreshStudentData();
-        }
+        refreshStudentData();
     }
 }

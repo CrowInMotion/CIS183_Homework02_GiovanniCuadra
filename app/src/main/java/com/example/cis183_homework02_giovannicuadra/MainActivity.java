@@ -9,7 +9,6 @@ package com.example.cis183_homework02_giovannicuadra;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Button;
@@ -67,8 +66,8 @@ public class MainActivity extends AppCompatActivity
         //Initialize the database
         dbHelper = new DatabaseHelper(this);
 
-        //Retrieve all students from the database
-        listOfStudents = dbHelper.getAllStudents();
+        //Initialize the student list
+        listOfStudents = new ArrayList<>();
 
         //Initialize intents for navigation
         intent_addStudent = new Intent(MainActivity.this, AddStudent.class);
@@ -77,8 +76,8 @@ public class MainActivity extends AppCompatActivity
 
         setUserPermissions();
         setAllClickListeners();
-        displayAllStudentData();
 
+        //Initialize the student list adapter
         slAdapter = new StudentListAdapter(this, listOfStudents);
         lv_j_listOfStudents.setAdapter(slAdapter);
     }
@@ -97,11 +96,15 @@ public class MainActivity extends AppCompatActivity
             }
         });
 
-        btn_j_search.setOnClickListener(new View.OnClickListener() {
+        btn_j_search.setOnClickListener(new View.OnClickListener()
+        {
             @Override
             public void onClick(View v)
             {
-                startActivity(intent_search);
+                if (SessionData.isAdmin())
+                {
+                    startActivity(intent_search);
+                }
             }
         });
 
@@ -185,16 +188,17 @@ public class MainActivity extends AppCompatActivity
 
     private void setUserPermissions()
     {
-        //Only display modification buttons for administrators
         if (SessionData.isAdmin())
         {
             btn_j_addStudent.setVisibility(View.VISIBLE);
             btn_j_addMajor.setVisibility(View.VISIBLE);
+            btn_j_search.setVisibility(View.VISIBLE);
         }
         else
         {
             btn_j_addStudent.setVisibility(View.GONE);
             btn_j_addMajor.setVisibility(View.GONE);
+            btn_j_search.setVisibility(View.GONE);
         }
     }
 
@@ -215,20 +219,29 @@ public class MainActivity extends AppCompatActivity
         //Clear the current list of students
         listOfStudents.clear();
 
-        //Retrieve updated student information from the database
-        listOfStudents.addAll(dbHelper.getAllStudents());
+        if (SessionData.isAdmin())
+        {
+            //Retrieve all students from the database
+            listOfStudents.addAll(dbHelper.getAllStudents());
+        }
+        else
+        {
+            //Retrieve only the logged-in student's information
+            Student s = dbHelper.getStudentGivenUsername(
+                    SessionData.getLoggedInStudent().getUsername());
+
+            if (s == null)
+            {
+                SessionData.logout();
+                returnToLogin();
+                return;
+            }
+
+            listOfStudents.add(s);
+        }
 
         //Update the ListView
         slAdapter.notifyDataSetChanged();
-    }
-
-    //For debugging purposes
-    private void displayAllStudentData()
-    {
-        for (int i = 0; i < listOfStudents.size(); i++)
-        {
-            Log.d("Student Info", listOfStudents.get(i).getFirstName());
-        }
     }
 
     @Override
