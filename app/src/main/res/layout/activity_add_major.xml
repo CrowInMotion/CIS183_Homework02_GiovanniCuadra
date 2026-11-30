@@ -88,13 +88,13 @@
         android:id="@+id/tv_v_addMajor_error"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="130dp"
         android:layout_marginTop="16dp"
         android:text="Error"
         android:textAlignment="center"
         android:textColor="#FF0000"
         android:textSize="14sp"
         android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/etn_v_addMajor_id" />
 
