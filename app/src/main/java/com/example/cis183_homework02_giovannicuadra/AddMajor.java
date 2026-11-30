@@ -16,6 +16,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -48,6 +49,14 @@ public class AddMajor extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        //Check administrator permissions
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+            return;
+        }
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_major);
 
@@ -84,6 +93,28 @@ public class AddMajor extends AppCompatActivity
         setAllClickListeners();
     }
 
+    private void denyAccess()
+    {
+        //Return to login if no active session exists
+        if (!SessionData.isLoggedIn())
+        {
+            Intent intent_login = new Intent(AddMajor.this, Login.class);
+
+            intent_login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent_login);
+        }
+        else
+        {
+            Toast.makeText(AddMajor.this,
+                    "Administrator access required",
+                    Toast.LENGTH_SHORT).show();
+        }
+
+        finish();
+    }
+
     private void setAllClickListeners()
     {
         btn_j_addMajor.setOnClickListener(new View.OnClickListener()
@@ -91,6 +122,13 @@ public class AddMajor extends AppCompatActivity
             @Override
             public void onClick(View v)
             {
+                //Check administrator permissions
+                if (!SessionData.isAdmin())
+                {
+                    denyAccess();
+                    return;
+                }
+
                 //Only add the major if all input is valid
                 if (checkUserInput())
                 {
@@ -100,9 +138,7 @@ public class AddMajor extends AppCompatActivity
                         clearAllFields();
                         refreshMajorList();
 
-                        Toast.makeText(AddMajor.this,
-                                "Major successfully added",
-                                Toast.LENGTH_SHORT).show();
+                        Toast.makeText(AddMajor.this, "Major successfully added", Toast.LENGTH_SHORT).show();
                     }
                     catch (SQLiteException e)
                     {
@@ -126,6 +162,13 @@ public class AddMajor extends AppCompatActivity
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id)
             {
+                //Check administrator permissions
+                if (!SessionData.isAdmin())
+                {
+                    denyAccess();
+                    return true;
+                }
+
                 Major m = listOfMajors.get(position);
 
                 tv_j_error.setVisibility(View.INVISIBLE);
@@ -152,6 +195,13 @@ public class AddMajor extends AppCompatActivity
                                     m.getName() + "?")
                             .setPositiveButton("Delete", (dialog, which) ->
                             {
+                                //Verify administrator permissions before deletion
+                                if (!SessionData.isAdmin())
+                                {
+                                    denyAccess();
+                                    return;
+                                }
+
                                 try
                                 {
                                     //Delete the major from the database
@@ -326,5 +376,22 @@ public class AddMajor extends AppCompatActivity
 
         //Refresh the ListView
         mlAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    protected void onResume()
+    {
+        super.onResume();
+
+        if (isFinishing())
+        {
+            return;
+        }
+
+        //Check administrator permissions
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+        }
     }
 }

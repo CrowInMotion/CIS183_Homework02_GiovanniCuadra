@@ -35,6 +35,13 @@ public class StudentDetails extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        if (!SessionData.isLoggedIn())
+        {
+            returnToLogin();
+            return;
+        }
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_student_details);
 
@@ -72,7 +79,33 @@ public class StudentDetails extends AppCompatActivity
             return;
         }
 
+        setUserPermissions();
         setAllClickListeners();
+    }
+
+    private void setUserPermissions()
+    {
+        //Only display the Edit button for administrators
+        if (SessionData.isAdmin())
+        {
+            btn_j_edit.setVisibility(View.VISIBLE);
+        }
+        else
+        {
+            btn_j_edit.setVisibility(View.GONE);
+        }
+    }
+
+    private void returnToLogin()
+    {
+        Intent intent_login = new Intent(StudentDetails.this, Login.class);
+
+        //Clear previous Activities from the back stack
+        intent_login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        startActivity(intent_login);
+        finish();
     }
 
     private void displayStudentData()
@@ -102,8 +135,11 @@ public class StudentDetails extends AppCompatActivity
             @Override
             public void onClick(View v)
             {
-                intent_editStudent.putExtra("StudentData", selectedStudent);
-                startActivity(intent_editStudent);
+                if (SessionData.isAdmin())
+                {
+                    intent_editStudent.putExtra("StudentData", selectedStudent);
+                    startActivity(intent_editStudent);
+                }
             }
         });
     }
@@ -129,9 +165,24 @@ public class StudentDetails extends AppCompatActivity
     {
         super.onResume();
 
+        if (isFinishing())
+        {
+            return;
+        }
+
+        //Check that the session is still active
+        if (!SessionData.isLoggedIn())
+        {
+            returnToLogin();
+            return;
+        }
+
+        //Refresh user permissions
+        setUserPermissions();
+
+        //Retrieve the latest student information
         if (selectedStudent != null)
         {
-            //Retrieve the latest student information using the primary key
             refreshStudentData();
         }
     }

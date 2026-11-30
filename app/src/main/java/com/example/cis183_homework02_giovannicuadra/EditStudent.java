@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.widget.Toast;
 
 public class EditStudent extends AppCompatActivity
 {
@@ -40,6 +41,14 @@ public class EditStudent extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        //Check administrator permissions
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+            return;
+        }
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_edit_student);
 
@@ -87,6 +96,28 @@ public class EditStudent extends AppCompatActivity
         setAllClickListeners();
     }
 
+    private void denyAccess()
+    {
+        //Return to login if no active session exists
+        if (!SessionData.isLoggedIn())
+        {
+            Intent intent_login = new Intent(EditStudent.this, Login.class);
+
+            intent_login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent_login);
+        }
+        else
+        {
+            Toast.makeText(EditStudent.this,
+                    "Administrator access required",
+                    Toast.LENGTH_SHORT).show();
+        }
+
+        finish();
+    }
+
     private void displayStudentData()
     {
         et_j_firstName.setText(selectedStudent.getFirstName());
@@ -124,6 +155,13 @@ public class EditStudent extends AppCompatActivity
             @Override
             public void onClick(View v)
             {
+                //Check administrator permissions
+                if (!SessionData.isAdmin())
+                {
+                    denyAccess();
+                    return;
+                }
+
                 if (checkUserInput())
                 {
                     try
@@ -214,5 +252,22 @@ public class EditStudent extends AppCompatActivity
 
         //Save the updated student to the database
         dbHelper.updateStudent(selectedStudent);
+    }
+
+    @Override
+    protected void onResume()
+    {
+        super.onResume();
+
+        if (isFinishing())
+        {
+            return;
+        }
+
+        //Check administrator permissions
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+        }
     }
 }

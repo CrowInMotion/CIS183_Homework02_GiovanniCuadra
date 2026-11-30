@@ -27,44 +27,51 @@
         android:id="@+id/btn_v_main_addMajor"
         android:layout_width="130dp"
         android:layout_height="48dp"
-        android:layout_marginStart="44dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#BBCEA1"
         android:text="Add Major"
         android:textColor="#4B4851"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.085"
         app:layout_constraintStart_toEndOf="@+id/btn_v_main_addStudent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_v_main_search"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@+id/btn_v_main_search" />
 
     <Button
         android:id="@+id/btn_v_main_addStudent"
         android:layout_width="130dp"
         android:layout_height="48dp"
-        android:layout_marginStart="56dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#BBCEA1"
         android:text="Add Student"
         android:textColor="#4B4851"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_v_main_search"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@+id/btn_v_main_search" />
 
     <Button
         android:id="@+id/btn_v_main_search"
-        android:layout_width="220dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="92dp"
-        android:layout_marginTop="32dp"
+        android:layout_width="300dp"
+        android:layout_height="53dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="12dp"
         android:backgroundTint="#BBCEA1"
         android:text="Search"
         android:textAlignment="center"
         android:textColor="#4B4851"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/lv_v_main_listOfStudents" />
+
+    <Button
+        android:id="@+id/btn_v_main_logout"
+        android:layout_width="300dp"
+        android:layout_height="53dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#BBCEA1"
+        android:text="Logout"
+        android:textAlignment="center"
+        android:textColor="#4B4851"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_v_main_addStudent" />
 
     <ListView
         android:id="@+id/lv_v_main_listOfStudents"

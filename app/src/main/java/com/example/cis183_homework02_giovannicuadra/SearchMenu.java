@@ -48,6 +48,14 @@ public class SearchMenu extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        //Check if a user is logged in
+        if (!SessionData.isLoggedIn())
+        {
+            returnToLogin();
+            return;
+        }
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_search_menu);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -85,6 +93,18 @@ public class SearchMenu extends AppCompatActivity
         lv_j_listOfStudents.setAdapter(slAdapter);
 
         setAllClickListeners();
+    }
+
+    private void returnToLogin()
+    {
+        Intent intent_login = new Intent(SearchMenu.this, Login.class);
+
+        //Clear previous Activities from the back stack
+        intent_login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        startActivity(intent_login);
+        finish();
     }
 
     private void setAllClickListeners()
@@ -127,6 +147,12 @@ public class SearchMenu extends AppCompatActivity
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id)
             {
+                //Prevent regular users from deleting students
+                if (!SessionData.isAdmin())
+                {
+                    return true;
+                }
+
                 Student s = filteredStudents.get(position);
 
                 //Confirm student deletion
@@ -136,17 +162,20 @@ public class SearchMenu extends AppCompatActivity
                                 s.getFirstName() + " " + s.getLastName() + "?")
                         .setPositiveButton("Delete", (dialog, which) ->
                         {
-                            try
+                            if (SessionData.isAdmin())
                             {
-                                //Delete the student from the database
-                                dbHelper.deleteStudent(s.getUsername());
+                                try
+                                {
+                                    //Delete the student from the database
+                                    dbHelper.deleteStudent(s.getUsername());
 
-                                //Refresh the search results
-                                filterStudents();
-                            }
-                            catch (SQLiteException e)
-                            {
-                                displayError("Error: Unable to delete student");
+                                    //Refresh the search results
+                                    filterStudents();
+                                }
+                                catch (SQLiteException e)
+                                {
+                                    displayError("Error: Unable to delete student");
+                                }
                             }
                         })
                         .setNegativeButton("Cancel", null)
@@ -161,7 +190,7 @@ public class SearchMenu extends AppCompatActivity
     {
         ArrayList<Major> searchMajors = new ArrayList<>();
 
-        //Allow the admin to search across all majors
+        //Allow users to search across all majors
         searchMajors.add(new Major(-1, "All Majors", ""));
 
         //Retrieve all existing majors from the database
@@ -250,7 +279,7 @@ public class SearchMenu extends AppCompatActivity
             //Refresh the search results
             slAdapter.notifyDataSetChanged();
 
-            //Notify the admin if no students were found
+            //Notify the user if no students were found
             if (filteredStudents.isEmpty())
             {
                 displayError("No matching students found");
@@ -267,6 +296,19 @@ public class SearchMenu extends AppCompatActivity
     {
         super.onResume();
 
+        if (isFinishing())
+        {
+            return;
+        }
+
+        //Check that the session is still active
+        if (!SessionData.isLoggedIn())
+        {
+            returnToLogin();
+            return;
+        }
+
+        //Refresh the search results
         if (slAdapter != null)
         {
             filterStudents();

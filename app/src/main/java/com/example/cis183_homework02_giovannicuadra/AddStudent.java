@@ -51,6 +51,14 @@ public class AddStudent extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        //Check administrator permissions
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+            return;
+        }
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_student);
 
@@ -88,6 +96,28 @@ public class AddStudent extends AppCompatActivity
         setAllClickListeners();
     }
 
+    private void denyAccess()
+    {
+        //Return to login if no active session exists
+        if (!SessionData.isLoggedIn())
+        {
+            Intent intent_login = new Intent(AddStudent.this, Login.class);
+
+            intent_login.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent_login);
+        }
+        else
+        {
+            Toast.makeText(AddStudent.this,
+                    "Administrator access required",
+                    Toast.LENGTH_SHORT).show();
+        }
+
+        finish();
+    }
+
     private void populateMajorSpinner()
     {
         ArrayList<Major> studentMajors = new ArrayList<>();
@@ -121,6 +151,13 @@ public class AddStudent extends AppCompatActivity
             @Override
             public void onClick(View v)
             {
+                //Check administrator permissions
+                if (!SessionData.isAdmin())
+                {
+                    denyAccess();
+                    return;
+                }
+
                 //Only add the student if all input is valid
                 if (checkUserInput())
                 {
@@ -140,13 +177,19 @@ public class AddStudent extends AppCompatActivity
                 }
             }
         });
-
         tv_j_addMajor.setOnClickListener(new View.OnClickListener()
         {
             @Override
             public void onClick(View v)
             {
-                startActivity(intent_addMajor);
+                if (SessionData.isAdmin())
+                {
+                    startActivity(intent_addMajor);
+                }
+                else
+                {
+                    denyAccess();
+                }
             }
         });
     }
@@ -172,6 +215,13 @@ public class AddStudent extends AppCompatActivity
                 gpaInput.isEmpty())
         {
             displayError("Error: All fields are required");
+            return false;
+        }
+
+        //Prevent the use of the reserved administrator username
+        if (username.equalsIgnoreCase("admin"))
+        {
+            displayError("Error: Username is reserved");
             return false;
         }
 
@@ -273,6 +323,18 @@ public class AddStudent extends AppCompatActivity
     protected void onResume()
     {
         super.onResume();
+
+        if (isFinishing())
+        {
+            return;
+        }
+
+        //Check administrator permissions
+        if (!SessionData.isAdmin())
+        {
+            denyAccess();
+            return;
+        }
 
         //Preserve the currently selected major
         Major selectedMajor = (Major) sp_j_major.getSelectedItem();
