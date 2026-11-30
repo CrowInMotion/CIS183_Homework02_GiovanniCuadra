@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#A1B8A1"
+    tools:context=".AddMajor">
+
+    <TextView
+        android:id="@+id/textView8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:text="Add New Major"
+        android:textAlignment="center"
+        android:textColor="#4B4851"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/etn_v_addMajor_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Major ID"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="@+id/et_v_addMajor_prefix"
+        app:layout_constraintTop_toBottomOf="@+id/et_v_addMajor_prefix" />
+
+    <EditText
+        android:id="@+id/et_v_addMajor_prefix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Major Prefix"
+        android:inputType="text"
+        app:layout_constraintStart_toStartOf="@+id/et_v_addMajor_name"
+        app:layout_constraintTop_toBottomOf="@+id/et_v_addMajor_name" />
+
+    <EditText
+        android:id="@+id/et_v_addMajor_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Major Name"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView8" />
+
+    <Button
+        android:id="@+id/btn_v_addMajor_back"
+        android:layout_width="120dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#BBCEA1"
+        android:text="Back"
+        android:textColor="#4B4851"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_v_addMajor_error" />
+
+    <Button
+        android:id="@+id/btn_v_addMajor_addMajor"
+        android:layout_width="120dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#BBCEA1"
+        android:text="Add Major"
+        android:textColor="#4B4851"
+        app:layout_constraintStart_toEndOf="@+id/btn_v_addMajor_back"
+        app:layout_constraintTop_toBottomOf="@+id/tv_v_addMajor_error" />
+
+    <TextView
+        android:id="@+id/tv_v_addMajor_error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="130dp"
+        android:layout_marginTop="16dp"
+        android:text="Error"
+        android:textAlignment="center"
+        android:textColor="#FF0000"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etn_v_addMajor_id" />
+
+    <ListView
+        android:id="@+id/lv_v_addMajor_listOfMajors"
+        android:layout_width="405dp"
+        android:layout_height="362dp"
+        android:layout_marginTop="24dp"
+        android:background="#BBCEA1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_v_addMajor_back" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

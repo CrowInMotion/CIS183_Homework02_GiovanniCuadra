@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#A1B8A1">
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="21dp"
+        android:text="Add New Student"
+        android:textAlignment="center"
+        android:textColor="#4B4851"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/et_v_addStudent_firstName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/etn_v_addStudent_age"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="30dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Age"
+        android:inputType="number"
+        app:layout_constraintBottom_toTopOf="@+id/etn_v_addStudent_gpa"
+        app:layout_constraintStart_toStartOf="@+id/ete_v_addStudent_email"
+        app:layout_constraintTop_toBottomOf="@+id/ete_v_addStudent_email" />
+
+    <EditText
+        android:id="@+id/etn_v_addStudent_gpa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="3dp"
+        android:layout_marginBottom="34dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*GPA"
+        android:inputType="numberDecimal"
+        app:layout_constraintBottom_toTopOf="@+id/sp_v_addStudent_major"
+        app:layout_constraintEnd_toEndOf="@+id/etn_v_addStudent_age"
+        app:layout_constraintTop_toBottomOf="@+id/etn_v_addStudent_age" />
+
+    <EditText
+        android:id="@+id/ete_v_addStudent_email"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="35dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Email Address"
+        android:inputType="textEmailAddress"
+        app:layout_constraintBottom_toTopOf="@+id/etn_v_addStudent_age"
+        app:layout_constraintStart_toStartOf="@+id/et_v_addStudent_username"
+        app:layout_constraintTop_toBottomOf="@+id/et_v_addStudent_username" />
+
+    <TextView
+        android:id="@+id/tv_v_addStudent_newMajor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="26dp"
+        android:text="Add New Major"
+        android:textColor="#547BF4"
+        app:layout_constraintBottom_toTopOf="@+id/tv_v_addStudent_error"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sp_v_addStudent_major" />
+
+    <EditText
+        android:id="@+id/et_v_addStudent_username"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Username"
+        android:inputType="text"
+        app:layout_constraintBottom_toTopOf="@+id/ete_v_addStudent_email"
+        app:layout_constraintStart_toStartOf="@+id/et_v_addStudent_lastName"
+        app:layout_constraintTop_toBottomOf="@+id/et_v_addStudent_lastName" />
+
+    <EditText
+        android:id="@+id/et_v_addStudent_lastName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="2dp"
+        android:layout_marginBottom="25dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*Last Name"
+        android:inputType="text"
+        app:layout_constraintBottom_toTopOf="@+id/et_v_addStudent_username"
+        app:layout_constraintEnd_toEndOf="@+id/et_v_addStudent_firstName"
+        app:layout_constraintTop_toBottomOf="@+id/et_v_addStudent_firstName" />
+
+    <EditText
+        android:id="@+id/et_v_addStudent_firstName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:background="#BBCEA1"
+        android:ems="10"
+        android:hint="*First Name"
+        android:inputType="text"
+        app:layout_constraintBottom_toTopOf="@+id/et_v_addStudent_lastName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+    <Button
+        android:id="@+id/btn_v_addStudent_back"
+        android:layout_width="130dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="72dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#BBCEA1"
+        android:text="Back"
+        android:textColor="#4B4851"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_v_addStudent_error" />
+
+    <Button
+        android:id="@+id/btn_v_addStudent_addStudent"
+        android:layout_width="130dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#BBCEA1"
+        android:text="Add Student"
+        android:textColor="#4B4851"
+        app:layout_constraintStart_toEndOf="@+id/btn_v_addStudent_back"
+        app:layout_constraintTop_toBottomOf="@+id/tv_v_addStudent_error" />
+
+    <Spinner
+        android:id="@+id/sp_v_addStudent_major"
+        android:layout_width="207dp"
+        android:layout_height="25dp"
+        android:layout_marginBottom="22dp"
+        android:background="#BBCEA1"
+        app:layout_constraintBottom_toTopOf="@+id/tv_v_addStudent_newMajor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etn_v_addStudent_gpa" />
+
+    <TextView
+        android:id="@+id/tv_v_addStudent_error"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="25dp"
+        android:background="#A1B8A1"
+        android:text="Error: All fields are required"
+        android:textAlignment="center"
+        android:textColor="#FF0000"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@+id/btn_v_addStudent_addStudent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_v_addStudent_newMajor" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
